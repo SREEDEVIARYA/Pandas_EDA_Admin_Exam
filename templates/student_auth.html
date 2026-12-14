@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ "Student Registration" if mode == "register" else "Student Login" }} · Pandas EDA Exam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172033;font:15px/1.5 system-ui,Arial}
+main{max-width:440px;margin:7vh auto;padding:28px;background:white;border:1px solid #e4e8f0;border-radius:16px;box-shadow:0 8px 30px #1c315014}
+h1{font-size:24px;margin:0 0 8px}p{color:#667085}label{display:block;font-weight:650;margin:16px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd3df;border-radius:9px;font:inherit}
+button{margin-top:20px;width:100%;padding:12px;border:0;border-radius:9px;background:#3457d5;color:white;font:inherit;font-weight:700;cursor:pointer}
+.error,.success{padding:10px;border-radius:8px}.error{background:#fff1f1;color:#a52c2c}.success{background:#effaf5;color:#176b4b}
+a{color:#3457d5}.links{margin-top:18px;font-size:14px}
+</style></head><body><main>
+<h1>{{ "Create student account" if mode == "register" else "Student login" }}</h1>
+<p>{{ "Register with your Gmail address. Each Gmail address can be used for one exam account." if mode == "register" else "Log in with your registered Gmail address and password." }}</p>
+{% if registered %}<div class="success">Registration successful. You can now log in.</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">
+{% if mode == "register" %}
+<label for="full_name">Full name</label><input id="full_name" name="full_name" maxlength="120" required autocomplete="name" placeholder="Enter your full name">
+{% endif %}
+<label for="email">Gmail address</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="example@gmail.com" pattern="[A-Za-z0-9._%+-]+@gmail\.com$" title="Use an address ending in @gmail.com">
+<label for="password">Password</label><input id="password" name="password" type="password" minlength="8" required autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="Enter your password">
+{% if mode == "register" %}
+<label for="confirm_password">Confirm password</label><input id="confirm_password" name="confirm_password" type="password" minlength="8" required autocomplete="new-password" placeholder="Re-enter your password">
+{% endif %}
+<button type="submit">{{ "Create account" if mode == "register" else "Log in" }}</button>
+</form>
+<div class="links">
+{% if mode == "register" %}Already registered? <a href="{{ url_for('student_login') }}">Log in</a>{% else %}New student? <a href="{{ url_for('student_register') }}">Create an account</a>{% endif %}
+<br><a href="{{ url_for('admin_login') }}">Administrator login</a>
+</div></main></body></html>

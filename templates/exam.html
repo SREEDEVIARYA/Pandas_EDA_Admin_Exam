@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandas EDA Practical Exam</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e5e9f0;--bg:#f5f7fb;--brand:#3457d5;--brand2:#213fae;--green:#16835d;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:#17264a;color:white;padding:22px 24px}header .wrap{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center}
+h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#d5def7}.tag{border:1px solid #62739d;padding:6px 10px;border-radius:30px;font-size:12px;white-space:nowrap}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 4px 16px #1d31500a}
+.intro{margin-bottom:18px}.intro h2{margin:0 0 8px;font-size:20px}.muted{color:var(--muted)}.small{font-size:13px}
+input[type=text],textarea{width:100%;border:1px solid #ccd4e0;border-radius:9px;padding:11px 12px;font:inherit;color:var(--ink);background:white}
+textarea{min-height:155px;resize:vertical;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+label{font-weight:650;display:block;margin:12px 0 6px}
+button{border:0;border-radius:9px;padding:10px 15px;background:var(--brand);color:white;font-weight:650;cursor:pointer;font:inherit}
+button:hover{background:var(--brand2)}button:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{background:#eef2ff;color:#2947b6}.btn-ghost{background:white;border:1px solid var(--line);color:var(--ink)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.progress{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--brand);width:0}
+.qmeta{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+.question{font-size:19px;font-weight:700;margin:10px 0 18px;white-space:pre-wrap}
+.option{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0;cursor:pointer}
+.option:hover{border-color:#9eafea;background:#f8f9ff}.option input{margin-top:4px}
+textarea:focus,input:focus{outline:2px solid #c7d2fe;border-color:var(--brand)}
+.sidebar h3{margin:0 0 10px}.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.gridnums{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}
+.num{padding:8px 0;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;font-size:13px}
+.num.current{background:#e9edff;border-color:var(--brand);color:var(--brand)}.num.answered{border-color:#7ac7a8;background:#effaf5}
+.hidden{display:none!important}.notice{padding:12px;border-radius:10px;background:#f1f5ff;color:#30427a;font-size:13px;margin-top:12px}
+.result-score{font-size:38px;font-weight:800;color:var(--brand)}.review-item{border-top:1px solid var(--line);padding:15px 0}
+.correct{color:var(--green);font-weight:700}.incorrect{color:var(--red);font-weight:700}.answerbox{background:#f7f8fb;padding:12px;border-radius:9px;white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;overflow:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:26px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{order:-1}.gridnums{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:480px){header .wrap{align-items:flex-start;flex-direction:column}.card{padding:16px}.gridnums{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body>
+<header><div class="wrap"><div><h1>Pandas EDA Practical Exam</h1><p>AmesHousing dataset · Pandas functions · Coding practice</p></div><span class="tag">30 QUESTIONS · 40 MARKS</span></div></header>
+<main>
+<section id="start" class="card intro">
+<h2>Welcome to your exam</h2>
+<p class="muted">This assessment is based on the functions in your Pandas document: dataset inspection, data cleaning, and statistical analysis. Dataset examples use columns from AmesHousing.csv.</p>
+<div class="stat"><span class="muted">Logged in as</span><b>{{ student_name }}</b><br><span class="muted">{{ student_email }}</span></div><form method="post" action="{{ url_for('student_logout') }}" style="margin-top:12px"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button type="submit" class="btn-ghost">Log out</button></form>
+<div class="notice"><b>Exam structure:</b> 20 MCQs × 1 mark + 10 Python coding questions × 2 marks = 40 marks. Time limit: 45 minutes.<br><b>Important:</b> Coding answers are checked with a keyword-based rubric in your browser. It does not run Python, so review the model answers after submission and manually verify code correctness.</div>
+<div class="actions"><button id="begin">Start exam</button></div>
+</section>
+<section id="exam" class="hidden">
+<div class="layout">
+<div class="card">
+<div class="topline"><div><div class="qmeta" id="kind">Question</div><div class="muted small" id="counter">Question 1 of 30</div></div><div><b id="timer">45:00</b><div class="muted small">Time remaining</div></div></div>
+<div class="progress"><div id="bar"></div></div>
+<div id="question" class="question"></div>
+<div id="response"></div>
+<div class="actions">
+<button id="prev" class="btn-ghost">Previous</button><button id="next">Next</button><button id="submit" class="btn-secondary">Submit exam</button>
+</div>
+<p class="muted small">Your answers are kept in this page while the exam is open. Submit before leaving or refreshing.</p>
+</div>
+<aside class="card sidebar">
+<h3>Exam overview</h3>
+<div class="stat"><span class="muted">Student</span><b id="studentName">—</b></div>
+<div class="stat"><span class="muted">Answered</span><b id="answered">0 / 30</b></div>
+<div class="stat"><span class="muted">MCQ</span><b>20 marks</b></div>
+<div class="stat"><span class="muted">Coding</span><b>20 marks</b></div>
+<div class="gridnums" id="navigator"></div>
+<p class="muted small">Green numbers = answered. Blue = current question.</p>
+</aside>
+</div>
+</section>
+<section id="results" class="card hidden">
+<h2>Exam submitted</h2><p id="resultStudent" class="muted"></p>
+<div class="result-score"><span id="score">0</span> / 40</div>
+<p id="breakdown" class="muted"></p>
+<div class="notice">Coding scores are estimated by checking for required code elements. This portal does not execute Python. Use the model answers below to review and manually validate your solutions.</div>
+<div class="actions"><button id="reviewBtn">Review answers and model solutions</button><button class="btn-ghost" onclick="window.print()">Print result</button></div>
+<div id="review" class="hidden"></div>
+</section>
+</main><footer>Practice portal · Based on your Pandas important functions document and AmesHousing dataset</footer>
+<script>
+const loggedInStudent = {{ student_name|tojson }};
+const mcqs = {{ mcqs|tojson }};
+const coding = {{ coding|tojson }};
+const all = [...mcqs.map((x,i)=>({...x,kind:'MCQ',number:i+1})),...coding.map((x,i)=>({...x,type:'coding',kind:'Python coding',number:mcqs.length+i+1}))];
+let answers = Array(all.length).fill(null), index=0, remaining=45*60, timerId=null, submitted=false, codingMarks=Array(coding.length).fill(0);
+const $=id=>document.getElementById(id);
+function render(){
+ const q=all[index]; $('kind').textContent=q.kind; $('counter').textContent=`Question ${index+1} of ${all.length}`;
+ $('question').textContent=q.q; $('response').innerHTML='';
+ if(q.kind==='MCQ'){
+   q.opts.forEach((op,j)=>{const lab=document.createElement('label');lab.className='option';const inp=document.createElement('input');inp.type='radio';inp.name='choice';inp.value=j;inp.checked=answers[index]===j;inp.addEventListener('change',()=>{answers[index]=j;updateNav()});const span=document.createElement('span');span.textContent=op;lab.append(inp,span);$('response').append(lab)});
+ }else{
+   const hint=document.createElement('p');hint.className='muted small';hint.textContent='Write Python code. Use the AmesHousing column names exactly as shown.';$('response').append(hint);
+   const ta=document.createElement('textarea');ta.placeholder='Write your Python answer here...';ta.value=answers[index]||'';ta.addEventListener('input',()=>{answers[index]=ta.value;updateNav()});$('response').append(ta);
+ }
+ $('prev').disabled=index===0;$('next').disabled=index===all.length-1;
+ $('bar').style.width=((index+1)/all.length*100)+'%';updateNav();
+}
+function updateNav(){
+ $('answered').textContent=answers.filter(a=>a!==null&&String(a).trim()!=='').length+' / 30';
+ [...$('navigator').children].forEach((b,i)=>{b.className='num'+(i===index?' current':'')+(answers[i]!==null&&String(answers[i]).trim()!==''?' answered':'')});
+}
+function go(n){index=Math.max(0,Math.min(all.length-1,n));render()}
+function tick(){remaining--;let m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(remaining<=0){clearInterval(timerId);finish()}}
+function start(){
+ const name=loggedInStudent;
+ $('studentName').textContent=name;$('start').classList.add('hidden');$('exam').classList.remove('hidden');
+ all.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className='num';b.addEventListener('click',()=>go(i));$('navigator').append(b)});
+ render();timerId=setInterval(tick,1000);
+}
+async function finish(){
+ if(submitted)return;
+ const unanswered=answers.filter(a=>a===null||String(a).trim()==='').length;
+ if(unanswered && !confirm(`You have ${unanswered} unanswered questions. Submit anyway?`))return;
+ submitted=true;clearInterval(timerId);
+ try{
+   const response=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+     answers:answers
+   })});
+   const result=await response.json();
+   if(!response.ok)throw new Error(result.error||'Submission could not be saved.');
+   codingMarks=result.coding_question_marks;
+   $('resultStudent').textContent='Student: '+loggedInStudent+' · Submission ID: '+result.submission_id;
+   $('score').textContent=Number(result.total_marks).toFixed(1);
+   $('breakdown').textContent=`MCQ: ${result.mcq_marks}/20 · Coding rubric estimate: ${Number(result.coding_marks).toFixed(1)}/20`;
+   $('exam').classList.add('hidden');$('results').classList.remove('hidden');
+ }catch(err){
+   submitted=false;
+   alert('Your marks could not be saved. Please check your connection and submit again. '+err.message);
+ }
+}
+function reviewAnswers(){
+ const box=$('review');box.classList.remove('hidden');box.innerHTML='';
+ all.forEach((q,i)=>{
+  const item=document.createElement('div');item.className='review-item';
+  const h=document.createElement('b');h.textContent=`Q${i+1}. ${q.q}`;item.append(h);
+  const p=document.createElement('p');p.className='small';
+  if(q.kind==='MCQ'){
+    p.textContent='Your submitted answer: '+(answers[i]===null?'Not answered':q.opts[answers[i]]);
+  }else{
+    p.textContent=`Coding rubric estimate: ${codingMarks[i-mcqs.length]}/2. Your submitted answer:`;
+    const yours=document.createElement('div');yours.className='answerbox';yours.textContent=answers[i]||'No answer submitted';item.append(p,yours);box.append(item);return;
+  }
+  item.append(p);box.append(item);
+ });
+ $('reviewBtn').disabled=true;$('reviewBtn').textContent='Answers shown';
+}
+$('begin').addEventListener('click',start);$('prev').addEventListener('click',()=>go(index-1));$('next').addEventListener('click',()=>go(index+1));
+$('submit').addEventListener('click',()=>{const unanswered=answers.filter(a=>a===null||String(a).trim()==='').length;if(unanswered&&!confirm(`You have ${unanswered} unanswered questions. Submit anyway?`))return;finish()});
+$('reviewBtn').addEventListener('click',reviewAnswers);
+</script></body></html>

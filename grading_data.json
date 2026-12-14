@@ -1,0 +1,367 @@
+{
+  "mcqs": [
+    {
+      "type": "mcq",
+      "q": "What does `df.head()` return by default?",
+      "opts": [
+        "Last five rows",
+        "First five rows",
+        "Five random rows",
+        "Column names"
+      ],
+      "a": 1,
+      "why": "head() displays the first five rows unless another number is supplied."
+    },
+    {
+      "type": "mcq",
+      "q": "What does `df.shape` return?",
+      "opts": [
+        "A DataFrame",
+        "A tuple containing row and column counts",
+        "Only column names",
+        "Missing-value counts"
+      ],
+      "a": 1,
+      "why": "shape returns (number_of_rows, number_of_columns)."
+    },
+    {
+      "type": "mcq",
+      "q": "Which method gives column names, non-null counts, and data types?",
+      "opts": [
+        "describe()",
+        "info()",
+        "sample()",
+        "nunique()"
+      ],
+      "a": 1,
+      "why": "info() summarises DataFrame structure, non-null counts and dtypes."
+    },
+    {
+      "type": "mcq",
+      "q": "Which command selects numerical columns in this dataset?",
+      "opts": [
+        "df.select_dtypes(include=np.number)",
+        "df.unique()",
+        "df.dropna()",
+        "df.value_counts()"
+      ],
+      "a": 0,
+      "why": "select_dtypes(include=np.number) selects numeric columns."
+    },
+    {
+      "type": "mcq",
+      "q": "What does `df.describe()` summarise by default for numeric columns?",
+      "opts": [
+        "Only missing values",
+        "Mean, std, min, quartiles and max",
+        "Only unique values",
+        "Only data types"
+      ],
+      "a": 1,
+      "why": "describe() provides count, mean, standard deviation, min, quartiles and max."
+    },
+    {
+      "type": "mcq",
+      "q": "Which function counts each category in `House Style`?",
+      "opts": [
+        "unique()",
+        "value_counts()",
+        "nunique()",
+        "corr()"
+      ],
+      "a": 1,
+      "why": "df['House Style'].value_counts() returns category frequencies."
+    },
+    {
+      "type": "mcq",
+      "q": "What is the difference between `unique()` and `nunique()`?",
+      "opts": [
+        "They are identical",
+        "unique() returns values; nunique() counts distinct values",
+        "unique() counts nulls",
+        "nunique() returns a DataFrame"
+      ],
+      "a": 1,
+      "why": "unique() lists distinct values; nunique() returns their count (excluding nulls by default)."
+    },
+    {
+      "type": "mcq",
+      "q": "Which expression counts missing values in each column?",
+      "opts": [
+        "df.isnull().sum()",
+        "df.notnull().sum()",
+        "df.shape",
+        "df.columns"
+      ],
+      "a": 0,
+      "why": "isnull() creates a Boolean missing-value mask; sum() counts True values column-wise."
+    },
+    {
+      "type": "mcq",
+      "q": "Which statement about `isna()` is correct?",
+      "opts": [
+        "It removes nulls",
+        "It is an alias of isnull()",
+        "It fills nulls with zero",
+        "It counts duplicates"
+      ],
+      "a": 1,
+      "why": "isna() and isnull() perform the same missing-value check."
+    },
+    {
+      "type": "mcq",
+      "q": "Which method identifies values that are present (not missing)?",
+      "opts": [
+        "isnull()",
+        "notnull()",
+        "dropna()",
+        "duplicated()"
+      ],
+      "a": 1,
+      "why": "notnull() returns True for non-missing values."
+    },
+    {
+      "type": "mcq",
+      "q": "What does `fillna()` do?",
+      "opts": [
+        "Removes columns",
+        "Replaces missing values",
+        "Sorts rows",
+        "Finds correlations"
+      ],
+      "a": 1,
+      "why": "fillna() replaces missing values with a chosen value or strategy."
+    },
+    {
+      "type": "mcq",
+      "q": "Which is the safest example for dropping rows only when the target is missing?",
+      "opts": [
+        "df.dropna()",
+        "df.dropna(subset=['SalePrice'])",
+        "df.drop_duplicates()",
+        "df.fillna(0)"
+      ],
+      "a": 1,
+      "why": "subset limits the missing-value check to SalePrice; dropping every row with any null can discard useful records."
+    },
+    {
+      "type": "mcq",
+      "q": "Which method detects duplicate rows?",
+      "opts": [
+        "duplicated()",
+        "drop()",
+        "replace()",
+        "astype()"
+      ],
+      "a": 0,
+      "why": "duplicated() marks rows that duplicate an earlier row."
+    },
+    {
+      "type": "mcq",
+      "q": "Which method removes duplicate rows?",
+      "opts": [
+        "unique()",
+        "drop_duplicates()",
+        "nunique()",
+        "rename()"
+      ],
+      "a": 1,
+      "why": "drop_duplicates() returns a DataFrame with duplicate rows removed."
+    },
+    {
+      "type": "mcq",
+      "q": "What does `astype('str')` do?",
+      "opts": [
+        "Removes strings",
+        "Converts values to strings",
+        "Counts strings",
+        "Replaces nulls"
+      ],
+      "a": 1,
+      "why": "astype() converts a Series or DataFrame column to the requested dtype."
+    },
+    {
+      "type": "mcq",
+      "q": "Which method can change Central Air values from Y/N to Yes/No?",
+      "opts": [
+        "replace()",
+        "corr()",
+        "quantile()",
+        "agg()"
+      ],
+      "a": 0,
+      "why": "replace({'Y':'Yes','N':'No'}) substitutes selected values."
+    },
+    {
+      "type": "mcq",
+      "q": "Which code renames `SalePrice` to `Sale_Price`?",
+      "opts": [
+        "df.rename(columns={'SalePrice':'Sale_Price'})",
+        "df.replace('SalePrice','Sale_Price')",
+        "df.astype('Sale_Price')",
+        "df.unique('SalePrice')"
+      ],
+      "a": 0,
+      "why": "rename(columns=...) changes column labels."
+    },
+    {
+      "type": "mcq",
+      "q": "What does `df['SalePrice'].median()` return?",
+      "opts": [
+        "Average sale price",
+        "Middle sale price",
+        "Most frequent sale price",
+        "Highest sale price"
+      ],
+      "a": 1,
+      "why": "median() returns the 50th percentile (middle value)."
+    },
+    {
+      "type": "mcq",
+      "q": "What does `groupby('Neighborhood')['SalePrice'].mean()` calculate?",
+      "opts": [
+        "Total rows per house style",
+        "Average sale price for each neighbourhood",
+        "Correlation of all columns",
+        "Median lot area"
+      ],
+      "a": 1,
+      "why": "groupby creates neighbourhood groups, then mean calculates each group's average SalePrice."
+    },
+    {
+      "type": "mcq",
+      "q": "In a pivot table with index='Neighborhood', columns='House Style', values='SalePrice', aggfunc='mean', what does each cell show?",
+      "opts": [
+        "Number of missing values",
+        "Mean sale price for that neighbourhood and house style",
+        "Maximum lot area",
+        "A list of house IDs"
+      ],
+      "a": 1,
+      "why": "The cell aggregates SalePrice for each row/column category combination using the mean."
+    }
+  ],
+  "coding": [
+    {
+      "q": "Load the file `AmesHousing.csv` into a DataFrame named `df` using Pandas.",
+      "answer": "import pandas as pd\ndf = pd.read_csv('AmesHousing.csv')",
+      "keys": [
+        "pd.read_csv",
+        "ameshousing.csv"
+      ],
+      "why": "Import pandas, then use read_csv with the dataset filename."
+    },
+    {
+      "q": "Write code to display the number of missing values in every column, sorted from highest to lowest.",
+      "answer": "df.isnull().sum().sort_values(ascending=False)",
+      "keys": [
+        "isnull",
+        "sum",
+        "sort_values"
+      ],
+      "why": "isnull creates the mask, sum counts missing cells per column, and sort_values orders the counts."
+    },
+    {
+      "q": "Create `df_clean` as a copy of `df`. Fill missing numeric columns with their median and missing object columns with the string `Missing`.",
+      "answer": "df_clean = df.copy()\nnum_cols = df_clean.select_dtypes(include=np.number).columns\ncat_cols = df_clean.select_dtypes(include='object').columns\nfor col in num_cols:\n    df_clean[col] = df_clean[col].fillna(df_clean[col].median())\nfor col in cat_cols:\n    df_clean[col] = df_clean[col].fillna('Missing')",
+      "keys": [
+        "copy",
+        "select_dtypes",
+        "np.number",
+        "object",
+        "fillna",
+        "median",
+        "missing"
+      ],
+      "why": "Make a copy, identify numeric and object columns, then apply the appropriate fill strategy. Domain-specific absence labels may be better for some AmesHousing columns."
+    },
+    {
+      "q": "Create a DataFrame called `df_no_missing_price` that removes only records where `SalePrice` is missing.",
+      "answer": "df_no_missing_price = df.dropna(subset=['SalePrice'])",
+      "keys": [
+        "dropna",
+        "subset",
+        "saleprice"
+      ],
+      "why": "subset restricts row removal to missing values in SalePrice only."
+    },
+    {
+      "q": "Write code to count duplicate rows and then remove them from `df_clean`.",
+      "answer": "print(df_clean.duplicated().sum())\ndf_clean = df_clean.drop_duplicates()",
+      "keys": [
+        "duplicated",
+        "sum",
+        "drop_duplicates"
+      ],
+      "why": "duplicated().sum() counts duplicate rows; drop_duplicates() removes them."
+    },
+    {
+      "q": "Display the frequency of every category in the `House Style` column.",
+      "answer": "df['House Style'].value_counts()",
+      "keys": [
+        "house style",
+        "value_counts"
+      ],
+      "why": "value_counts() counts each distinct category."
+    },
+    {
+      "q": "Calculate the average `SalePrice` for each `Neighborhood` and sort the result from highest to lowest.",
+      "answer": "df.groupby('Neighborhood')['SalePrice'].mean().sort_values(ascending=False)",
+      "keys": [
+        "groupby",
+        "neighborhood",
+        "saleprice",
+        "mean",
+        "sort_values"
+      ],
+      "why": "Group by neighbourhood, calculate mean SalePrice, then sort descending."
+    },
+    {
+      "q": "For each `Neighborhood`, calculate count, mean, median, minimum, and maximum of `SalePrice` using `agg()`.",
+      "answer": "df.groupby('Neighborhood')['SalePrice'].agg(['count','mean','median','min','max'])",
+      "keys": [
+        "groupby",
+        "neighborhood",
+        "saleprice",
+        "agg",
+        "count",
+        "mean",
+        "median",
+        "min",
+        "max"
+      ],
+      "why": "agg() applies multiple summary functions to each neighbourhood group."
+    },
+    {
+      "q": "Create a correlation matrix for all numerical columns in `df` and display the ten highest correlations with `SalePrice` (including SalePrice itself).",
+      "answer": "numeric_df = df.select_dtypes(include=np.number)\ncorr = numeric_df.corr()\ncorr['SalePrice'].sort_values(ascending=False).head(10)",
+      "keys": [
+        "select_dtypes",
+        "np.number",
+        "corr",
+        "saleprice",
+        "sort_values",
+        "ascending=false",
+        "head"
+      ],
+      "why": "Select numeric columns, compute pairwise correlations, then sort the SalePrice column and take the top ten."
+    },
+    {
+      "q": "Create a pivot table with `Neighborhood` as rows, `House Style` as columns, mean `SalePrice` as values, and replace empty combinations with 0.",
+      "answer": "pd.pivot_table(df, index='Neighborhood', columns='House Style', values='SalePrice', aggfunc='mean', fill_value=0)",
+      "keys": [
+        "pivot_table",
+        "index",
+        "neighborhood",
+        "columns",
+        "house style",
+        "values",
+        "saleprice",
+        "aggfunc",
+        "mean",
+        "fill_value"
+      ],
+      "why": "pivot_table groups by the requested row and column categories and aggregates SalePrice using mean."
+    }
+  ]
+}
